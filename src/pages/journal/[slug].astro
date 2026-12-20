@@ -1,13 +1,25 @@
 ---
 import { Image } from "astro:assets";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { featuredStory, stories } from "../../data/journal";
+import { featuredStory, stories, type JournalContentFile } from "../../data/journal";
+import { Content as BuyersGuide } from "../../content/journal/what-buyers-look-for-in-a-home-that-lasts.md";
+import { Content as SpringMarket } from "../../content/journal/a-steadier-way-to-read-the-spring-market.md";
+import { Content as WellMadeHome } from "../../content/journal/the-enduring-appeal-of-a-well-made-home.md";
+import { Content as EastBayGuide } from "../../content/journal/a-locals-guide-to-the-east-bay.md";
+
+const articleContent: Record<JournalContentFile, typeof BuyersGuide> = {
+  "what-buyers-look-for-in-a-home-that-lasts": BuyersGuide,
+  "a-steadier-way-to-read-the-spring-market": SpringMarket,
+  "the-enduring-appeal-of-a-well-made-home": WellMadeHome,
+  "a-locals-guide-to-the-east-bay": EastBayGuide,
+};
 
 export function getStaticPaths() {
   return [featuredStory, ...stories].map((article) => ({ params: { slug: article.slug }, props: { article } }));
 }
 
 const { article } = Astro.props;
+const Content = articleContent[article.contentFile];
 ---
 
 <SiteLayout title={`${article.title} — Thao Homes`} description={article.excerpt}>
@@ -24,7 +36,7 @@ const { article } = Astro.props;
         <Image src={article.image} alt={article.alt} width={1400} height={933} loading="eager" />
       </div>
       <div class="article-content">
-        {article.content.map((paragraph) => <p>{paragraph}</p>)}
+        <Content />
         <a class="text-link" href="/contact">Talk with a local advisor <span aria-hidden="true">↗</span></a>
       </div>
     </article>
@@ -45,6 +57,9 @@ const { article } = Astro.props;
   .article-cover img { width: 100%; height: 100%; object-fit: cover; }
   .article-content { max-width: 680px; padding: 18px 0 34px; margin: 0 auto; }
   .article-content p { color: var(--muted); font-size: 14px; line-height: 2; }
+  .article-content h2 { margin: 28px 0 10px; font: 500 25px/1.3 var(--serif); }
+  .article-content ul { padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+  .article-content strong { color: var(--ink); }
   .article-content .text-link { display: inline-block; margin-top: 12px; }
   .article-back-link { margin: 0; }
   @media(max-width: 600px) {
