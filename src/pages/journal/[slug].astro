@@ -1,39 +1,39 @@
 ---
+import { getCollection, render } from 'astro:content';
 import { Image } from "astro:assets";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { featuredStory, stories, type JournalContentFile } from "../../data/journal";
-import { Content as BuyersGuide } from "../../content/journal/what-buyers-look-for-in-a-home-that-lasts.md";
-import { Content as SpringMarket } from "../../content/journal/a-steadier-way-to-read-the-spring-market.md";
-import { Content as WellMadeHome } from "../../content/journal/the-enduring-appeal-of-a-well-made-home.md";
-import { Content as EastBayGuide } from "../../content/journal/a-locals-guide-to-the-east-bay.md";
 
-const articleContent: Record<JournalContentFile, typeof BuyersGuide> = {
-  "what-buyers-look-for-in-a-home-that-lasts": BuyersGuide,
-  "a-steadier-way-to-read-the-spring-market": SpringMarket,
-  "the-enduring-appeal-of-a-well-made-home": WellMadeHome,
-  "a-locals-guide-to-the-east-bay": EastBayGuide,
-};
-
-export function getStaticPaths() {
-  return [featuredStory, ...stories].map((article) => ({ params: { slug: article.slug }, props: { article } }));
+export async function getStaticPaths() {
+  const articles = await getCollection('blog');
+  return articles.map((article) => ({
+    params: { slug: article.data.slug },
+    props: { article },
+  }));
 }
 
 const { article } = Astro.props;
-const Content = articleContent[article.contentFile];
+const { Content } = await render(article);
+const { title, category, date, image, alt, excerpt, readTime } = article.data;
+const formattedDate = date.toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 ---
 
-<SiteLayout title={`${article.title} — Thao Homes`} description={article.excerpt}>
+<SiteLayout title={`${title} — Thao Homes`} description={excerpt}>
   <main class="page-shell journal-article">
     <a class="back-link" href="/journal">← Back to the journal</a>
     <article>
       <header class="article-header">
-        <span class="eyebrow">{article.category}</span>
-        <h1>{article.title}</h1>
-        <p>{article.excerpt}</p>
-        <div class="article-meta">{article.date}<i></i>{article.readTime}</div>
+        <span class="eyebrow">{category}</span>
+        <h1>{title}</h1>
+        <p>{excerpt}</p>
+        <div class="article-meta">{formattedDate}<i></i>{readTime}</div>
       </header>
       <div class="article-cover">
-        <Image src={article.image} alt={article.alt} width={1400} height={933} loading="eager" />
+        <Image src={image} alt={alt} width={1400} height={933} loading="eager" />
       </div>
       <div class="article-content">
         <Content />
