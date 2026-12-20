@@ -1,24 +1,20 @@
 ---
+import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
-
-const stories = [
-  { category: "MARKET NOTES", title: "A steadier way to read the spring market", date: "May 16, 2025", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85", alt: "Bright residential interior with natural finishes" },
-  { category: "ARCHITECTURE", title: "The enduring appeal of a well-made home", date: "April 28, 2025", image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85", alt: "Carefully designed living room with wood details" },
-  { category: "NEIGHBORHOODS", title: "A local’s guide to the East Bay", date: "April 02, 2025", image: "https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=900&q=85", alt: "Comfortable modern home with views to the outdoors" },
-];
+import { featuredStory, stories } from "../data/journal";
 ---
 
 <SiteLayout title="Market journal — Thao Homes" description="Market perspective, neighborhood notes, and thoughtful ideas for your next move.">
   <main class="page-shell journal-page">
     <section class="journal-intro"><div><span class="eyebrow">PERSPECTIVE FROM HERE</span><h1>Market journal</h1><p>Local notes on finding, making, and feeling at home.</p></div><a class="text-link" href="/contact">Ask us a question <span aria-hidden="true">↗</span></a></section>
     <article class="journal-feature">
-      <div class="feature-photo"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1500&q=85" alt="Sunlit home with warm architectural details" /></div>
-      <div class="feature-copy"><span class="eyebrow">FEATURED · MARKET NOTES</span><h2>What buyers are looking for in a home that lasts</h2><p>The most meaningful details aren’t always the ones that show up in a listing. A few observations from our recent conversations around the Bay.</p><div class="story-meta">May 29, 2025 <i></i> 5 minute read</div><a class="text-link" href="/listings">Explore current homes <span aria-hidden="true">→</span></a></div>
+      <a class="feature-photo" href={`/journal/${featuredStory.slug}`} aria-label={`Read ${featuredStory.title}`}><Image src={featuredStory.image} alt={featuredStory.alt} loading="eager" inferSize={true} /></a>
+      <div class="feature-copy"><span class="eyebrow">FEATURED · {featuredStory.category}</span><h2><a href={`/journal/${featuredStory.slug}`}>{featuredStory.title}</a></h2><p>{featuredStory.excerpt}</p><div class="story-meta">{featuredStory.date} <i></i> {featuredStory.readTime}</div><a class="text-link" href="/listings">Explore current homes <span aria-hidden="true">→</span></a></div>
     </article>
     <section class="recent-stories">
       <div class="section-heading"><div><span class="eyebrow">FRESH PERSPECTIVES</span><h2>Recent stories</h2></div><span class="story-label">Ideas for your next chapter</span></div>
       <div class="story-grid">
-        {stories.map((story) => <article class="story-card"><div class="story-image"><img src={story.image} alt={story.alt} loading="lazy" /></div><div class="story-content"><span class="eyebrow">{story.category}</span><h3>{story.title}</h3><span class="story-date">{story.date}</span></div></article>)}
+        {stories.map((story) => <article class="story-card"><a class="story-card-link" href={`/journal/${story.slug}`}><div class="story-image"><Image src={story.image} alt={story.alt} loading="eager" inferSize={true} /></div><div class="story-content"><span class="eyebrow">{story.category}</span><h3>{story.title}</h3><span class="story-date">{story.date}</span></div></a></article>)}
       </div>
     </section>
     <section class="journal-subscribe"><div><span class="eyebrow">A NOTE FROM THE NEIGHBORHOOD</span><h2>Thoughtful updates, now and then.</h2><p>Reach out for a personal read on the market and the neighborhoods you’re considering.</p></div><a class="button" href="/contact">Connect with our team <span class="button-arrow" aria-hidden="true">↗</span></a></section>
@@ -43,12 +39,14 @@ const stories = [
   .story-label { color: var(--muted); font-size: 10px; }
   .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .story-card { overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+  .story-card-link { display: block; color: inherit; text-decoration: none; }
   .story-image { display: block; height: 190px; overflow: hidden; }
   .story-image img { height: 100%; object-fit: cover; transition: transform .2s ease; }
   .story-card:hover img { transform: scale(1.025); }
   .story-content { padding: 17px; }
   .story-content .eyebrow { font-size: 9px; }
   .story-content h3 { min-height: 50px; margin: 8px 0 13px; font: 500 20px/1.25 var(--serif); }
+  .feature-copy h2 a { color: inherit; text-decoration: none; }
   .journal-subscribe { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 30px; margin-top: 55px; border-radius: 6px; background: var(--soft); }
   .journal-subscribe h2 { margin: 8px 0; font: 500 27px var(--serif); }
   .journal-subscribe p { margin: 0; color: var(--muted); font-size: 11px; }

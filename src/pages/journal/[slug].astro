@@ -1,0 +1,55 @@
+---
+import { Image } from "astro:assets";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { featuredStory, stories } from "../../data/journal";
+
+export function getStaticPaths() {
+  return [featuredStory, ...stories].map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+
+const { article } = Astro.props;
+---
+
+<SiteLayout title={`${article.title} — Thao Homes`} description={article.excerpt}>
+  <main class="page-shell journal-article">
+    <a class="back-link" href="/journal">← Back to the journal</a>
+    <article>
+      <header class="article-header">
+        <span class="eyebrow">{article.category}</span>
+        <h1>{article.title}</h1>
+        <p>{article.excerpt}</p>
+        <div class="article-meta">{article.date}<i></i>{article.readTime}</div>
+      </header>
+      <div class="article-cover">
+        <Image src={article.image} alt={article.alt} width={1400} height={933} loading="eager" />
+      </div>
+      <div class="article-content">
+        {article.content.map((paragraph) => <p>{paragraph}</p>)}
+        <a class="text-link" href="/contact">Talk with a local advisor <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <a class="back-link article-back-link" href="/journal">← Explore more journal stories</a>
+  </main>
+</SiteLayout>
+
+<style>
+  .journal-article { max-width: 930px; }
+  .back-link { display: inline-block; margin-bottom: 28px; color: var(--muted); font-size: 11px; }
+  .back-link:hover { color: var(--forest); }
+  .article-header { max-width: 720px; margin: 0 auto 28px; text-align: center; }
+  .article-header h1 { margin: 12px 0; font: 500 clamp(38px, 5vw, 58px)/1.08 var(--serif); letter-spacing: -1.5px; }
+  .article-header > p { margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.8; }
+  .article-meta { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 17px; color: var(--muted); font-size: 10px; }
+  .article-meta i { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
+  .article-cover { height: clamp(260px, 48vw, 480px); overflow: hidden; border-radius: 6px; background: var(--soft); }
+  .article-cover img { width: 100%; height: 100%; object-fit: cover; }
+  .article-content { max-width: 680px; padding: 18px 0 34px; margin: 0 auto; }
+  .article-content p { color: var(--muted); font-size: 14px; line-height: 2; }
+  .article-content .text-link { display: inline-block; margin-top: 12px; }
+  .article-back-link { margin: 0; }
+  @media(max-width: 600px) {
+    .article-header { text-align: left; }
+    .article-meta { justify-content: flex-start; }
+    .article-content p { font-size: 13px; }
+  }
+</style>

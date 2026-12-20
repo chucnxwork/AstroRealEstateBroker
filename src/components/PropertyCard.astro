@@ -1,16 +1,18 @@
 ---
+import { Image } from "astro:assets";
 import type { Property } from "../data/properties";
 
 interface Props {
   property: Property;
+  loading?: "eager" | "lazy";
 }
 
-const { property } = Astro.props;
+const { property, loading = "lazy" } = Astro.props;
 ---
 
 <article class="property-card" data-property-card data-status={property.status} data-price={property.numericPrice} data-beds={property.beds} data-title={`${property.name} ${property.city}`}>
   <a class="property-image" href={`/properties/${property.slug}`} aria-label={`View ${property.name}`}>
-    <img src={property.image} alt={property.imageAlt} loading="lazy" />
+    <Image src={property.image} alt={property.imageAlt} width={1400} height={933} loading={loading} />
     <span class:list={["status-tag", property.status === "Pending" && "status-pending"]}>{property.status}</span>
     <span class="image-arrow" aria-hidden="true">↗</span>
   </a>

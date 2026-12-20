@@ -28,7 +28,7 @@ import { properties } from "../data/properties";
       <section class="listing-results" aria-label="Available properties">
         <div class="sort-row"><span>Explore the collection</span><span>Updated weekly · Bay Area</span></div>
         <div id="property-grid" class="property-grid">
-          {properties.map((property) => <PropertyCard property={property} />)}
+          {properties.map((property, index) => <PropertyCard property={property} loading={index <= 3 ? "eager" : "lazy"} />)}
           <div id="empty-state" class="empty-state">No residences match those filters. Try broadening your search.</div>
         </div>
       </section>

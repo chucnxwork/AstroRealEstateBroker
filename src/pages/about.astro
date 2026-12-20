@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 
@@ -11,7 +12,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
         <p>We’re an independent residential brokerage built around a simple idea: the best move is the one that feels right for you.</p>
         <a class="button" href="/contact">Meet with our team <span class="button-arrow" aria-hidden="true">↗</span></a>
       </div>
-      <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85" alt="Thoughtfully designed home with warm natural materials" />
+      <Image src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85" alt="Thoughtfully designed home with warm natural materials" loading="eager" inferSize={true} />
     </section>
     <section class="about-values">
       <div><strong>18</strong><span>years of local<br />market experience</span></div>

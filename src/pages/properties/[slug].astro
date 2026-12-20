@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { properties } from "../../data/properties";
 
@@ -17,10 +18,10 @@ const { property } = Astro.props;
       <div class="detail-price">{property.price}<span>Offered by Thao Homes</span></div>
     </div>
     <div class="detail-gallery">
-      <img src={property.image} alt={property.imageAlt} />
+      <Image src={property.image} alt={property.imageAlt} loading="eager" inferSize={true} />
       <div class="gallery-side">
-        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Interior details of the residence" loading="lazy" />
-        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Warm materials and natural light" loading="lazy" />
+        <Image src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Interior details of the residence" loading="eager" inferSize={true} />
+        <Image src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Warm materials and natural light" loading="eager" inferSize={true} />
       </div>
     </div>
     <div class="detail-columns">
