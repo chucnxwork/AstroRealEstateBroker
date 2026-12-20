@@ -1,0 +1,67 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+---
+
+<SiteLayout title="Contact — Thao Homes" description="Get in touch with a Thao Homes advisor to talk through your next move.">
+  <main class="page-shell contact-page">
+    <section class="contact-intro"><span class="eyebrow">WE’RE HERE WHEN YOU NEED US</span><h1>Let’s talk about<br /><em>what’s next.</em></h1><p>Whether you have a clear plan or just a few questions, we’ll meet you where you are.</p></section>
+    <div class="contact-columns">
+      <section class="contact-form-panel">
+        <span class="eyebrow">SEND AN INQUIRY</span><h2>A good place to start.</h2>
+        <p>Share a little about what you’re looking for and an advisor will be in touch.</p>
+        <form action="mailto:hello@thaohomes.com" method="post" enctype="text/plain">
+          <div class="form-row"><label>Your name<input name="name" autocomplete="name" required placeholder="Full name" /></label><label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com" /></label></div>
+          <label>What can we help with?
+            <select name="interest"><option>Buying a home</option><option>Selling a home</option><option>Renting a home</option><option>Market advice</option><option>Something else</option></select>
+          </label>
+          <label>Tell us a little more<textarea id="message" name="message" rows="4" placeholder="Your plans, timing, or anything you’d like us to know…"></textarea></label>
+          <button class="button" type="submit">Send inquiry <span class="button-arrow" aria-hidden="true">↗</span></button>
+          <span class="form-note">Your note opens in your email app so you can review it before sending.</span>
+        </form>
+      </section>
+      <aside class="contact-details">
+        <article><span class="detail-icon" aria-hidden="true">↗</span><span class="eyebrow">CALL OUR OFFICE</span><a href="tel:+14155550182">(415) 555-0182</a><p>Monday–Friday, 9am–6pm<br />Saturday by appointment</p></article>
+        <article><span class="detail-icon" aria-hidden="true">@</span><span class="eyebrow">SEND A NOTE</span><a href="mailto:hello@thaohomes.com">hello@thaohomes.com</a><p>We usually reply within one business day.</p></article>
+        <article class="office-card"><span class="eyebrow">ROOTED IN THE BAY AREA</span><h3>Here, there, and nearby.</h3><p>San Francisco<br />Berkeley<br />Marin County</p></article>
+      </aside>
+    </div>
+  </main>
+</SiteLayout>
+
+<script>
+  const propertyName = new URLSearchParams(window.location.search).get("property");
+  const message = document.querySelector<HTMLTextAreaElement>("#message");
+  if (propertyName && message && !message.value) {
+    message.value = `I'm interested in ${propertyName}.`;
+  }
+</script>
+
+<style>
+  .contact-intro { padding-bottom: 29px; border-bottom: 1px solid var(--line); }
+  .contact-intro h1 { margin: 12px 0 11px; color: var(--forest); font: 500 clamp(42px, 5vw, 61px)/1.03 var(--serif); letter-spacing: -1.8px; }
+  .contact-intro h1 em { color: var(--clay); font-weight: 500; }
+  .contact-intro p { margin: 0; color: var(--muted); font-size: 13px; }
+  .contact-columns { display: grid; grid-template-columns: 1.3fr .7fr; gap: 30px; padding-top: 30px; }
+  .contact-form-panel { padding: 27px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+  .contact-form-panel h2 { margin: 8px 0; font: 500 29px var(--serif); }
+  .contact-form-panel > p { margin: 0 0 23px; color: var(--muted); font-size: 11px; }
+  .contact-form-panel form { display: flex; flex-direction: column; gap: 15px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+  .contact-form-panel label { display: flex; flex-direction: column; gap: 7px; color: var(--ink); font-size: 10px; font-weight: 700; }
+  .contact-form-panel input, .contact-form-panel select, .contact-form-panel textarea { width: 100%; min-height: 42px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 4px; outline-color: var(--forest); background: var(--page); color: var(--ink); font-size: 11px; font-weight: 400; }
+  .contact-form-panel textarea { resize: vertical; }
+  .contact-form-panel form .button { align-self: flex-start; min-width: 150px; cursor: pointer; }
+  .form-note { color: var(--muted); font-size: 9px; }
+  .contact-details { display: flex; flex-direction: column; gap: 15px; }
+  .contact-details article { padding: 22px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); }
+  .detail-icon { display: grid; width: 30px; height: 30px; place-items: center; margin-bottom: 13px; border-radius: 50%; color: var(--forest); background: #e2e9e3; font-size: 13px; }
+  .contact-details article > a { display: block; margin-top: 7px; color: var(--forest); font: 500 16px var(--mono); }
+  .contact-details article p { margin: 9px 0 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
+  .contact-details .office-card { flex: 1; background: var(--forest); color: white; }
+  .office-card .eyebrow { color: #b7c8bd; }
+  .office-card h3 { margin: 10px 0; font: 500 23px var(--serif); }
+  .office-card p { color: #d3ded7 !important; }
+  @media(max-width: 700px) { .contact-columns { grid-template-columns: 1fr; } .contact-details { display: grid; grid-template-columns: 1fr 1fr; } .contact-details .office-card { grid-column: 1 / -1; } }
+  @media(max-width: 520px) { .contact-form-panel { padding: 20px; } .form-row { grid-template-columns: 1fr; } .contact-details { grid-template-columns: 1fr; } .contact-details .office-card { grid-column: auto; } }
+</style>

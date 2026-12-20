@@ -1,0 +1,13 @@
+**/target/
+.classpath
+.project
+.settings/
+.vscode/.ropeproject/
+.DS_Store
+node_modules/
+dist/
+.next/
+.env
+.env.*
+!.env.example
+*.log

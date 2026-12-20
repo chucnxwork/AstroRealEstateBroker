@@ -1,0 +1,30 @@
+---
+import type { Property } from "../data/properties";
+
+interface Props {
+  property: Property;
+}
+
+const { property } = Astro.props;
+---
+
+<article class="property-card" data-property-card data-status={property.status} data-price={property.numericPrice} data-beds={property.beds} data-title={`${property.name} ${property.city}`}>
+  <a class="property-image" href={`/properties/${property.slug}`} aria-label={`View ${property.name}`}>
+    <img src={property.image} alt={property.imageAlt} loading="lazy" />
+    <span class:list={["status-tag", property.status === "Pending" && "status-pending"]}>{property.status}</span>
+    <span class="image-arrow" aria-hidden="true">↗</span>
+  </a>
+  <div class="property-content">
+    <div class="property-heading">
+      <div>
+        <span class="eyebrow">{property.type}</span>
+        <h3><a href={`/properties/${property.slug}`}>{property.name}</a></h3>
+      </div>
+      <span class="property-price">{property.price}</span>
+    </div>
+    <p class="property-address">{property.address}, {property.city}</p>
+    <div class="property-specs">
+      <span>{property.beds} beds</span><i></i><span>{property.baths} baths</span><i></i><span>{property.sqft} sq ft</span>
+    </div>
+  </div>
+</article>

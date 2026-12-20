@@ -1,0 +1,69 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { properties } from "../../data/properties";
+
+export function getStaticPaths() {
+  return properties.map((property) => ({ params: { slug: property.slug }, props: { property } }));
+}
+
+const { property } = Astro.props;
+---
+
+<SiteLayout title={`${property.name} — Thao Homes`} description={property.description}>
+  <main class="page-shell detail-page">
+    <a class="back-link" href="/listings">← Back to listings</a>
+    <div class="detail-heading">
+      <div><span class="eyebrow">{property.status} · {property.type}</span><h1>{property.name}</h1><p>{property.address}, {property.city}</p></div>
+      <div class="detail-price">{property.price}<span>Offered by Thao Homes</span></div>
+    </div>
+    <div class="detail-gallery">
+      <img src={property.image} alt={property.imageAlt} />
+      <div class="gallery-side">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Interior details of the residence" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Warm materials and natural light" loading="lazy" />
+      </div>
+    </div>
+    <div class="detail-columns">
+      <article class="property-overview">
+        <span class="eyebrow">A CLOSER LOOK</span><h2>Architectural overview</h2>
+        <p>{property.description}</p>
+        <div class="detail-specs"><div><strong>{property.beds}</strong><span>Bedrooms</span></div><div><strong>{property.baths}</strong><span>Bathrooms</span></div><div><strong>{property.sqft}</strong><span>Square feet</span></div><div><strong>{property.type}</strong><span>Residence</span></div></div>
+        <h2>Residence highlights</h2>
+        <ul><li>Considered details and natural materials</li><li>Light-filled living spaces</li><li>Well-connected neighborhood location</li><li>Guidance from a dedicated local advisor</li></ul>
+      </article>
+      <aside class="tour-card">
+        <span class="eyebrow">MAKE IT YOURS</span><h2>See it for yourself.</h2><p>Arrange a private viewing or speak with an advisor about this residence.</p>
+        <a class="button" href={`/contact?property=${encodeURIComponent(property.name)}`}>Schedule a tour <span class="button-arrow" aria-hidden="true">↗</span></a>
+        <a class="tour-phone" href="tel:+14155550182">(415) 555-0182</a>
+      </aside>
+    </div>
+  </main>
+</SiteLayout>
+
+<style>
+  .back-link { display: inline-block; margin-bottom: 26px; color: var(--muted); font-size: 11px; }
+  .back-link:hover { color: var(--forest); }
+  .detail-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-bottom: 23px; border-bottom: 1px solid var(--line); }
+  .detail-heading h1 { margin: 9px 0 6px; font: 500 clamp(36px, 4vw, 52px)/1.1 var(--serif); letter-spacing: -1.2px; }
+  .detail-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+  .detail-price { color: var(--forest); font: 500 18px var(--mono); text-align: right; white-space: nowrap; }
+  .detail-price span { display: block; margin-top: 7px; color: var(--muted); font: 10px var(--sans); }
+  .detail-gallery { display: grid; grid-template-columns: 1.65fr 1fr; gap: 12px; height: 470px; margin-top: 25px; overflow: hidden; border-radius: 6px; }
+  .detail-gallery > img, .gallery-side img { width: 100%; height: 100%; object-fit: cover; }
+  .gallery-side { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; min-height: 0; }
+  .detail-columns { display: grid; grid-template-columns: 1fr 320px; gap: 70px; padding-top: 48px; }
+  .property-overview { max-width: 700px; }
+  .property-overview h2, .tour-card h2 { margin: 9px 0 13px; font: 500 29px var(--serif); }
+  .property-overview p, .tour-card p { color: var(--muted); font-size: 13px; line-height: 1.9; }
+  .detail-specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; padding: 22px 0; margin: 25px 0 28px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .detail-specs div { display: flex; flex-direction: column; gap: 5px; }
+  .detail-specs strong { color: var(--forest); font: 500 17px var(--mono); }
+  .detail-specs span { color: var(--muted); font-size: 10px; }
+  .property-overview ul { padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 2.2; }
+  .tour-card { height: fit-content; padding: 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); }
+  .tour-card h2 { font-size: 25px; }
+  .tour-card .button { width: 100%; margin-top: 11px; }
+  .tour-phone { display: block; margin-top: 15px; color: var(--muted); font-size: 11px; text-align: center; }
+  @media(max-width: 760px) { .detail-gallery { height: 360px; } .detail-columns { grid-template-columns: 1fr; gap: 28px; } .tour-card { max-width: 480px; } }
+  @media(max-width: 560px) { .detail-heading { align-items: flex-start; flex-direction: column; } .detail-price { text-align: left; } .detail-gallery { grid-template-columns: 1fr; height: 310px; } .gallery-side { display: none; } .detail-specs { grid-template-columns: repeat(2, 1fr); } }
+</style>

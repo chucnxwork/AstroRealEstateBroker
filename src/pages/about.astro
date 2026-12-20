@@ -1,0 +1,62 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout title="About us — Thao Homes" description="Meet the advisors behind Thao Homes and learn about our thoughtful, local approach to real estate.">
+  <main class="page-shell about-page">
+    <section class="about-hero">
+      <div class="about-copy">
+        <span class="eyebrow">ABOUT THAO HOMES</span>
+        <h1>Good homes.<br /><em>Good people.</em><br />Good guidance.</h1>
+        <p>We’re an independent residential brokerage built around a simple idea: the best move is the one that feels right for you.</p>
+        <a class="button" href="/contact">Meet with our team <span class="button-arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85" alt="Thoughtfully designed home with warm natural materials" />
+    </section>
+    <section class="about-values">
+      <div><strong>18</strong><span>years of local<br />market experience</span></div>
+      <div><strong>94%</strong><span>client referrals<br />and repeat business</span></div>
+      <div><strong>3</strong><span>communities we<br />know by heart</span></div>
+    </section>
+    <section class="about-story">
+      <div><span class="eyebrow">OUR APPROACH</span><h2>Local valuation rigor, start to finish.</h2></div>
+      <div><p>We take the time to understand the shape of your life—not just the shape of a transaction. Then we pair that perspective with clear market insight and thoughtful advocacy, so you can make decisions with confidence.</p><p>From the first conversation to the final signature, you’ll have a steady partner who knows the neighborhood, tells you what they see, and keeps your priorities in view.</p><a class="text-link" href="/listings">Explore our residences <span aria-hidden="true">→</span></a></div>
+    </section>
+    <section class="team-section">
+      <div class="section-heading"><div><span class="eyebrow">HERE WHEN YOU NEED US</span><h2>People before property.</h2></div></div>
+      <div class="team-grid">
+        <article><div class="team-monogram">TL</div><span class="eyebrow">FOUNDER &amp; PRINCIPAL ADVISOR</span><h3>Thao Le</h3><p>Thoughtful counsel and deep neighborhood knowledge for every move.</p></article>
+        <article><div class="team-monogram">AM</div><span class="eyebrow">BUYER &amp; SELLER ADVISOR</span><h3>Alex Morgan</h3><p>Clear-eyed market guidance, with a personal touch from start to finish.</p></article>
+        <article><div class="team-monogram">JL</div><span class="eyebrow">CLIENT EXPERIENCE</span><h3>Jamie Lin</h3><p>Keeping the details in order so your next chapter can take shape.</p></article>
+      </div>
+    </section>
+    <section class="about-callout"><span class="eyebrow">START WITH A CONVERSATION</span><h2>Tell us what home means to you.</h2><a class="button" href="/contact">Talk with an advisor <span class="button-arrow" aria-hidden="true">↗</span></a></section>
+  </main>
+</SiteLayout>
+
+<style>
+  .about-hero { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
+  .about-copy h1 { margin: 15px 0; color: var(--forest); font: 500 clamp(43px, 5vw, 65px)/1.02 var(--serif); letter-spacing: -2px; }
+  .about-copy h1 em { color: var(--clay); font-weight: 500; }
+  .about-copy p { max-width: 400px; margin: 0 0 22px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+  .about-hero > img { height: 440px; object-fit: cover; border-radius: 6px; }
+  .about-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 28px 0; margin: 50px 0 62px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .about-values div { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .about-values strong { color: var(--forest); font: 500 36px var(--serif); }
+  .about-values span { color: var(--muted); font-size: 10px; line-height: 1.6; }
+  .about-story { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; padding-bottom: 62px; }
+  .about-story h2 { max-width: 430px; margin: 10px 0; font: 500 39px/1.14 var(--serif); letter-spacing: -.8px; }
+  .about-story p { margin: 0 0 15px; color: var(--muted); font-size: 12px; line-height: 1.9; }
+  .about-story .text-link { margin-top: 4px; }
+  .team-section { padding-top: 45px; border-top: 1px solid var(--line); }
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .team-grid article { padding: 22px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+  .team-monogram { display: grid; width: 52px; height: 52px; place-items: center; margin-bottom: 19px; border-radius: 50%; color: var(--forest); background: #e6ece6; font: 500 18px var(--serif); }
+  .team-grid .eyebrow { font-size: 9px; }
+  .team-grid h3 { margin: 6px 0; font: 500 22px var(--serif); }
+  .team-grid p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+  .about-callout { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 30px; margin-top: 60px; border-radius: 6px; background: var(--soft); }
+  .about-callout h2 { margin: 7px 0 0; font: 500 27px var(--serif); }
+  @media(max-width: 700px) { .about-hero, .about-story { grid-template-columns: 1fr; gap: 25px; } .about-hero > img { height: 330px; } .about-values { margin: 35px 0 45px; } .about-story h2 { font-size: 34px; } }
+  @media(max-width: 560px) { .team-grid { grid-template-columns: 1fr; } .about-values { gap: 8px; } .about-values div { flex-direction: column; align-items: flex-start; gap: 4px; } .about-callout { align-items: flex-start; flex-direction: column; padding: 23px 20px; } .about-callout h2 { font-size: 24px; } }
+</style>
